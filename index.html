@@ -613,7 +613,7 @@
   <script>
     const PRICE_PER_HOUR = 10000;
     const WA_NUMBER = '77051937880';
-    const API_URL = 'https://script.google.com/macros/s/AKfycbz4bnAQvhD9MGT4vgls2IcySp7W7PZ3wwPaWEq2bi1FCd19IuMiRcdYbYCHQ7YiGWg3YQ/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzRu2W0v6bhHqZ_RFS1BZobLHRYEedhRxbRAFZSSQHEIyvZtrwr_H80zF447AeHzGlJ/exec';
     const OWNER_PIN_HASH = 'fa21f39151d1b3c4edca866b1848e92c8988abe3e7ce7d74e3efcb995ce1b9e3';
 
     const EXTRAS = [
@@ -1387,6 +1387,7 @@
 
     // ---------- Init ----------
     document.getElementById('book-date').value = getTodayPlus(1);
+    document.getElementById('book-time').value = '15:00';
     document.getElementById('book-date').min = getTodayPlus(0);
     renderGallery();
     renderExtras();
