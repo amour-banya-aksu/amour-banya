@@ -95,14 +95,11 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-view-client" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-transparent transition tab-active whitespace-nowrap">
-          Гостям
-        </button>
-        <button type="button" id="btn-view-owner" class="relative px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[#3A3A44] text-[#F4F2EE] bg-[#17171B] hover:border-[#D4AF37] transition flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#D4AF37]"></i>
-          <span>Владельцу</span>
-          <span id="owner-badge" class="hidden ml-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-[#D4AF37] text-[#0E0E10]">0</span>
-        </button>
+        <a href="#booking" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold gold-gradient text-[#0E0E10] hover:opacity-95 transition whitespace-nowrap">
+          Забронировать
+        </a>
+        <button type="button" id="btn-view-client" class="hidden" aria-hidden="true"></button>
+        <button type="button" id="btn-view-owner" class="hidden" aria-hidden="true"><span id="owner-badge" class="hidden">0</span></button>
       </div>
     </div>
   </header>
@@ -127,7 +124,7 @@
             Баня <span class="text-[#E8CA68]">AMOUR</span> — пар, бассейн и караоке
           </h1>
           <p class="text-[#D4D4D8] text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-            <strong class="text-white">10 000 ₸ в час</strong> независимо от количества человек. Бронируйте онлайн за минуту, указывайте пожелания по бассейну и караоке — заявка сразу уйдёт владельцу в WhatsApp и в кабинет.
+            <strong class="text-white">10 000 ₸ в час</strong> независимо от количества человек. Бронируйте онлайн за минуту, указывайте пожелания по бассейну и караоке — заявка сразу отправится администратору в WhatsApp.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="#booking" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl gold-gradient text-[#0E0E10] font-bold text-sm sm:text-base shadow-lg hover:opacity-95 transition">
@@ -240,11 +237,16 @@
                   <option value="00:00">00:00</option>
                   <option value="02:00">02:00</option>
                   <option value="08:00">08:00</option>
+                  <option value="09:00">09:00</option>
                   <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
                   <option value="12:00">12:00</option>
+                  <option value="13:00">13:00</option>
                   <option value="14:00">14:00</option>
+                  <option value="15:00" selected>15:00</option>
                   <option value="16:00">16:00</option>
-                  <option value="18:00" selected>18:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
                   <option value="19:00">19:00</option>
                   <option value="20:00">20:00</option>
                   <option value="21:00">21:00</option>
@@ -265,6 +267,19 @@
                   <option value="8">8 часов</option>
                 </select>
               </div>
+            </div>
+
+            <!-- Visual Time Slots Availability -->
+            <div class="rounded-2xl bg-[#0E0E10] border border-[#2B2B33] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="text-xs font-semibold text-white">Занятость на <span id="slots-date-label" class="text-[#E8CA68]">—</span> <span id="sync-badge" class="ml-1.5 text-[10px] font-medium text-[#A1A1AA]">• загрузка…</span></div>
+                <div class="flex items-center gap-3 text-[11px] text-[#A1A1AA]">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-500/60"></span> свободно</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500/30 border border-red-500/60"></span> занято</span>
+                </div>
+              </div>
+              <div id="time-slots-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5"></div>
+              <div id="slot-conflict-warning" class="hidden mt-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs px-3.5 py-2.5 font-medium"></div>
             </div>
 
             <!-- Guests -->
@@ -475,10 +490,10 @@
     <div id="owner-lock" class="max-w-md mx-auto bg-[#17171B] rounded-3xl border border-[#2B2B33] p-8 text-center shadow-xl my-8">
       <img src="data:image/jpeg;base64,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" alt="AMOUR" class="w-16 h-16 rounded-full mx-auto mb-4 border border-[#D4AF37]/60" />
       <h2 class="font-serif-display text-2xl font-bold text-white mb-2">Кабинет владельца</h2>
-      <p class="text-sm text-[#A1A1AA] mb-5">Введите PIN-код для просмотра заявок гостей.<br/><span class="text-xs text-[#E8CA68]">(Демо-код: 1234)</span></p>
+      <p class="text-sm text-[#A1A1AA] mb-5">Закрытый раздел. Доступ только для администратора.</p>
       <form id="pin-form" class="space-y-3">
-        <input type="password" id="pin-input" maxlength="8" placeholder="Введите код (1234)" class="w-full text-center tracking-widest text-lg rounded-xl border border-[#32323C] bg-[#0E0E10] text-white px-4 py-3 focus:outline-none focus:border-[#D4AF37]" />
-        <div id="pin-error" class="hidden text-xs text-red-400 font-medium">Неверный код. Попробуйте 1234.</div>
+        <input type="password" id="pin-input" maxlength="16" placeholder="Введите пароль" autocomplete="off" class="w-full text-center tracking-widest text-lg rounded-xl border border-[#32323C] bg-[#0E0E10] text-white px-4 py-3 focus:outline-none focus:border-[#D4AF37]" />
+        <div id="pin-error" class="hidden text-xs text-red-400 font-medium">Неверный пароль.</div>
         <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-[#0E0E10] font-bold text-sm hover:opacity-95 transition">
           Войти в кабинет
         </button>
@@ -548,8 +563,7 @@
         <a href="https://wa.me/77051937880" target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-medium">WhatsApp</a>
         <span class="text-[#3A3A44]">|</span>
         <a href="https://instagram.com/amourbanya" target="_blank" rel="noopener" class="text-[#E8CA68] hover:underline font-medium">@amourbanya</a>
-        <span class="text-[#3A3A44]">|</span>
-        <button type="button" id="footer-owner-btn" class="hover:text-white transition">Вход для владельца</button>
+<button type="button" id="footer-owner-btn" class="hidden" aria-hidden="true"></button>
       </div>
     </div>
   </footer>
@@ -561,7 +575,7 @@
         <i data-lucide="check" class="w-6 h-6"></i>
       </div>
       <h3 class="font-serif-display text-2xl font-bold text-center text-white mb-1">Заявка готова!</h3>
-      <p class="text-sm text-center text-[#A1A1AA] mb-4">Она уже сохранена в кабинете владельца. Нажмите «Отправить в WhatsApp», чтобы администратор сразу получил её на +7 705 193 78 80.</p>
+      <p class="text-sm text-center text-[#A1A1AA] mb-4">Нажмите «Отправить в WhatsApp», чтобы администратор сразу получил заявку на +7 705 193 78 80.</p>
       <div id="modal-summary" class="rounded-2xl bg-[#0E0E10] border border-[#2B2B33] p-4 text-xs text-[#E4E4E7] whitespace-pre-line leading-relaxed mb-5 max-h-56 overflow-y-auto"></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
         <button type="button" id="btn-copy-booking" class="py-2.5 px-4 rounded-xl border border-[#3A3A44] text-white text-sm font-semibold hover:bg-[#23232A] transition flex items-center justify-center gap-1.5">
@@ -599,7 +613,8 @@
   <script>
     const PRICE_PER_HOUR = 10000;
     const WA_NUMBER = '77051937880';
-    const OWNER_PIN = '1234';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz4bnAQvhD9MGT4vgls2IcySp7W7PZ3wwPaWEq2bi1FCd19IuMiRcdYbYCHQ7YiGWg3YQ/exec';
+    const OWNER_PIN_HASH = 'fa21f39151d1b3c4edca866b1848e92c8988abe3e7ce7d74e3efcb995ce1b9e3';
 
     const EXTRAS = [
       { id: 'pool', label: 'Тёплый бассейн', sub: 'уточним нужную температуру', icon: 'waves' },
@@ -657,24 +672,7 @@
       }
     ];
 
-    const DEFAULT_BOOKINGS = [
-      {
-        id: 'b-demo-1',
-        createdAt: '2026-12-19T18:10:00',
-        date: getTodayPlus(1),
-        time: '20:00',
-        hours: 5,
-        guests: 8,
-        promo: '4plus1',
-        promoLabel: 'Акция 4+1 (5-й час бесплатно)',
-        extras: ['Тёплый бассейн', 'Караоке', 'Со своей едой'],
-        notes: 'Просим подогреть бассейн потеплее и подготовить караоке.',
-        name: 'Нурлан',
-        phone: '+7 (705) 444-11-22',
-        total: 40000,
-        status: 'new'
-      }
-    ];
+    const DEFAULT_BOOKINGS = [];
 
     const FAQ_ITEMS = [
       {
@@ -737,6 +735,30 @@
     let ownerFilter = 'all';
     let lastBookingText = '';
     let lbIndex = 0;
+    let serverSlots = [];
+    let syncOk = false;
+
+    async function loadServerSlots() {
+      const badge = document.getElementById('sync-badge');
+      try {
+        const res = await fetch(API_URL + '?t=' + Date.now(), { method: 'GET' });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.slots)) {
+          serverSlots = data.slots;
+          syncOk = true;
+          if (badge) {
+            badge.textContent = '• онлайн';
+            badge.className = 'ml-1.5 text-[10px] font-semibold text-emerald-400';
+          }
+          updateSummary();
+        }
+      } catch (e) {
+        if (badge) {
+          badge.textContent = '• офлайн';
+          badge.className = 'ml-1.5 text-[10px] font-medium text-[#A1A1AA]';
+        }
+      }
+    }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -847,6 +869,94 @@
       list.querySelectorAll('input[name="extras"]').forEach(cb => cb.addEventListener('change', updateSummary));
     }
 
+    function parseHour(timeStr) {
+      return parseInt(String(timeStr || '0').split(':')[0], 10) || 0;
+    }
+
+    function getOccupiedHours(dateStr) {
+      const occupied = new Set();
+      const sourceList = syncOk ? serverSlots : bookings.filter(b => b.status !== 'cancelled');
+      sourceList.forEach(b => {
+        if (b.date !== dateStr) return;
+        const start = parseHour(b.time);
+        const dur = parseInt(b.hours, 10) || 1;
+        for (let h = start; h < Math.min(24, start + dur); h++) {
+          occupied.add(h);
+        }
+      });
+      return occupied;
+    }
+
+    function hasTimeConflict(dateStr, timeStr, hours) {
+      const occupied = getOccupiedHours(dateStr);
+      const start = parseHour(timeStr);
+      const conflictHours = [];
+      for (let h = start; h < Math.min(24, start + hours); h++) {
+        if (occupied.has(h)) conflictHours.push(`${String(h).padStart(2, '0')}:00`);
+      }
+      return conflictHours;
+    }
+
+    function renderTimeSlots(dateStr, selectedTimeStr, hours) {
+      const grid = document.getElementById('time-slots-grid');
+      const label = document.getElementById('slots-date-label');
+      const warn = document.getElementById('slot-conflict-warning');
+      const timeSel = document.getElementById('book-time');
+      if (!grid || !label || !warn) return [];
+
+      label.textContent = fmtDateRu(dateStr);
+      const occupied = getOccupiedHours(dateStr);
+      const startH = parseHour(selectedTimeStr);
+      const selSet = new Set();
+      for (let h = startH; h < Math.min(24, startH + hours); h++) selSet.add(h);
+
+      const displayHours = [0, 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+      grid.innerHTML = displayHours.map(h => {
+        const hh = String(h).padStart(2, '0') + ':00';
+        const isBusy = occupied.has(h);
+        const isSel = selSet.has(h);
+        if (isBusy) {
+          return `<div class="rounded-lg py-1.5 px-1 text-center text-[11px] font-semibold bg-red-500/15 border border-red-500/40 text-red-300 line-through opacity-80 select-none" title="Занято">${hh}</div>`;
+        }
+        const cls = isSel
+          ? 'bg-[#D4AF37] text-[#0E0E10] border-[#D4AF37] font-bold'
+          : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 hover:border-[#D4AF37]';
+        return `<button type="button" data-pick-time="${hh}" class="rounded-lg py-1.5 px-1 text-center text-[11px] border transition ${cls}">${hh}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-pick-time]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          timeSel.value = btn.dataset.pickTime;
+          updateSummary();
+        });
+      });
+
+      Array.from(timeSel.options).forEach(opt => {
+        const h = parseHour(opt.value);
+        const isBusy = occupied.has(h);
+        opt.disabled = isBusy;
+        opt.textContent = isBusy ? `${opt.value} — занято` : opt.value;
+      });
+
+      const conflicts = hasTimeConflict(dateStr, selectedTimeStr, hours);
+      const submitBtn = document.querySelector('#booking-form button[type="submit"]');
+      if (conflicts.length > 0) {
+        warn.classList.remove('hidden');
+        warn.textContent = `⚠ Время занято: ${conflicts.join(', ')}. Пожалуйста, выберите другое время или дату.`;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      } else {
+        warn.classList.add('hidden');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
+      return conflicts;
+    }
+
     function updateSummary() {
       const date = document.getElementById('book-date').value;
       const time = document.getElementById('book-time').value;
@@ -893,7 +1003,8 @@
       document.getElementById('sum-extras-container').innerHTML = selectedExtras.map(x => `<div>• ${escapeHtml(x.label)}</div>`).join('');
       document.getElementById('sum-total').textContent = fmtMoney(total);
 
-      return { date, time, hours, guests: guestCount, promo, promoLabel, selectedExtras, total };
+      const conflicts = renderTimeSlots(date, time, hours);
+      return { date, time, hours, guests: guestCount, promo, promoLabel, selectedExtras, total, conflicts };
     }
 
     document.querySelectorAll('[data-apply-promo]').forEach(btn => {
@@ -924,13 +1035,16 @@
     document.getElementById('guests-plus').addEventListener('click', () => { if (guestCount < 30) { guestCount++; updateSummary(); } });
 
     // ---------- Submit Booking ----------
-    document.getElementById('booking-form').addEventListener('submit', (e) => {
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const s = updateSummary();
       const name = document.getElementById('book-name').value.trim();
       const phone = document.getElementById('book-phone').value.trim();
       const notes = document.getElementById('book-notes').value.trim();
       if (!name || !phone) return showToast('Укажите имя и телефон');
+      if (s.conflicts && s.conflicts.length > 0) {
+        return showToast(`Это время уже занято (${s.conflicts.join(', ')})`);
+      }
 
       const booking = {
         id: 'b-' + Date.now(),
@@ -949,9 +1063,43 @@
         status: 'new'
       };
 
+      const submitBtn = document.querySelector('#booking-form button[type="submit"]');
+      const origHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Проверяем и сохраняем…';
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(booking)
+        });
+        const data = await res.json();
+        if (data && data.ok === false && data.error === 'conflict') {
+          await loadServerSlots();
+          showToast(`Это время только что заняли (${(data.conflicts || []).join(', ')})`);
+          return;
+        }
+        if (data && data.ok && Array.isArray(data.slots)) {
+          serverSlots = data.slots;
+          syncOk = true;
+        }
+      } catch (err) {
+        showToast('Сохранено локально — обязательно отправьте заявку в WhatsApp');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
       bookings.unshift(booking);
       safeSave('amour_bookings_v1', bookings);
       updateOwnerBadge();
+      updateSummary();
 
       const summaryText = [
         `Заявка в баню AMOUR (Аксу)`,
@@ -1081,9 +1229,26 @@
       badge.classList.toggle('hidden', newCount === 0);
     }
 
-    document.getElementById('pin-form').addEventListener('submit', (e) => {
+    let failedAttempts = 0;
+    async function verifyOwnerPassword(pwd) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pwd));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('') === OWNER_PIN_HASH;
+      }
+      return false;
+    }
+
+    document.getElementById('pin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (document.getElementById('pin-input').value.trim() === OWNER_PIN) {
+      if (failedAttempts >= 5) {
+        document.getElementById('pin-error').textContent = 'Слишком много попыток. Обновите страницу позже.';
+        document.getElementById('pin-error').classList.remove('hidden');
+        return;
+      }
+      const val = document.getElementById('pin-input').value.trim();
+      const ok = await verifyOwnerPassword(val);
+      if (ok) {
+        failedAttempts = 0;
         ownerUnlocked = true;
         document.getElementById('pin-error').classList.add('hidden');
         document.getElementById('owner-lock').classList.add('hidden');
@@ -1091,6 +1256,9 @@
         renderOwnerDashboard();
         if (window.lucide) lucide.createIcons();
       } else {
+        failedAttempts++;
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-error').textContent = 'Неверный пароль.';
         document.getElementById('pin-error').classList.remove('hidden');
       }
     });
@@ -1193,6 +1361,7 @@
           }
           safeSave('amour_bookings_v1', bookings);
           renderOwnerDashboard();
+          updateSummary();
         });
       });
       if (window.lucide) lucide.createIcons();
@@ -1226,6 +1395,11 @@
     updateStarPicker();
     updateSummary();
     updateOwnerBadge();
+    loadServerSlots();
+    setInterval(loadServerSlots, 45000);
+    if (new URLSearchParams(window.location.search).get('owner') === '1') {
+      switchView('owner');
+    }
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
